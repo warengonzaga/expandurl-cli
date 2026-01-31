@@ -29,8 +29,6 @@ jobs:
 
       - name: Install pnpm
         uses: pnpm/action-setup@v4
-        with:
-          version: 10.28.2
 
       - name: Build and Publish Package
         uses: wgtechlabs/package-build-flow-action@v1.0.0
