@@ -1,0 +1,39 @@
+{
+  "name": "expandurl-cli",
+  "version": "0.1.0",
+  "description": "CLI tool to expand shortened URLs to their final destination, with Cloudflare bypass support",
+  "main": "src\\cli.js",
+  "bin": {
+    "expandurl": "bin\\expandurl.js"
+  },
+  "scripts": {
+    "start": "node bin\\expandurl.js",
+    "test": "echo \"No tests specified\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/warengonzaga/expandurl-cli.git"
+  },
+  "keywords": [
+    "cli",
+    "url",
+    "expand",
+    "shortener",
+    "redirect"
+  ],
+  "author": "Waren Gonzaga",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/warengonzaga/expandurl-cli/issues"
+  },
+  "homepage": "https://github.com/warengonzaga/expandurl-cli#readme",
+  "dependencies": {
+    "chalk": "4.1.2",
+    "commander": "^14.0.2",
+    "figlet": "^1.10.0"
+  },
+  "optionalDependencies": {
+    "playwright-core": "^1.40.0"
+  },
+  "packageManager": "pnpm@10.28.2+sha512.41872f037ad22f7348e3b1debbaf7e867cfd448f2726d9cf74c08f19507c31d2c8e7a11525b983febc2df640b5438dee6023ebb1f84ed43cc2d654d2bc326264"
+}
