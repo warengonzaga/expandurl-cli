@@ -1,0 +1,68 @@
+name: Package Build and Publish
+
+on:
+  pull_request:
+    branches:
+      - main
+      - dev
+  push:
+    branches:
+      - main
+      - dev
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+      pull-requests: write
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.28.2
+
+      - name: Build and Publish Package
+        uses: wgtechlabs/package-build-flow-action@v1
+        id: build
+        with:
+          # Registry Configuration
+          registry: 'both'
+          npm-token: ${{ secrets.NPM_TOKEN }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          
+          # Branch Configuration
+          main-branch: 'main'
+          dev-branch: 'dev'
+          
+          # Package Configuration
+          package-path: './package.json'
+          build-script: ''  # No build script needed for CLI tool
+          
+          # Security Configuration
+          audit-enabled: 'true'
+          audit-level: 'high'
+          fail-on-audit: 'false'
+          
+          # PR Comment Configuration
+          pr-comment-enabled: 'true'
+
+      - name: Display Build Results
+        if: always()
+        run: |
+          echo "📦 Package Version: ${{ steps.build.outputs.package-version }}"
+          echo "🔄 Build Flow Type: ${{ steps.build.outputs.build-flow-type }}"
+          echo "📤 NPM Published: ${{ steps.build.outputs.npm-published }}"
+          echo "📤 GitHub Published: ${{ steps.build.outputs.github-published }}"
+          echo "🔒 Audit Completed: ${{ steps.build.outputs.audit-completed }}"
+          echo "⚠️  Total Vulnerabilities: ${{ steps.build.outputs.total-vulnerabilities }}"
